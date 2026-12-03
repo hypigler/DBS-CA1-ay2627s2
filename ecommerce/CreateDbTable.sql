@@ -13,6 +13,7 @@ DROP TABLE IF EXISTS public.member CASCADE;
 DROP TABLE IF EXISTS public.member_role CASCADE;
 DROP TABLE IF EXISTS public.product CASCADE;
 DROP TABLE IF EXISTS public.review CASCADE;
+DROP TABLE IF EXISTS public.comment CASCADE;
 
 -- ============================================
 -- CREATE TABLES (Pre-existing schema)
@@ -66,6 +67,7 @@ CREATE TABLE public.sale_order_item (
 CREATE TABLE public.review (
     id SERIAL PRIMARY KEY,
     member_id INTEGER NOT NULL,
+    product_id INTEGER NOT NULL,
     rating INTEGER NOT NULL,
     review_text TEXT NOT NULL,
     review_datetime TIMESTAMP WITHOUT TIME ZONE NOT NULL
@@ -76,5 +78,5 @@ CREATE TABLE public.comment (
     member_id INTEGER NOT NULL,
     review_id INTEGER NOT NULL,
     comment_text TEXT NOT NULL,
-    review_datetime TIMESTAMP WITHOUT TIME ZONE NOT NULL
+    comment_datetime TIMESTAMP WITHOUT TIME ZONE NOT NULL
 );

@@ -152,3 +152,8 @@ INSERT INTO public.sale_order_item (id, sale_order_id, product_id, quantity) VAL
 
 SELECT setval('public.sale_order_item_id_seq', 51, true);
 
+-- ============================================
+-- SEED: review
+-- ============================================
+INSERT INTO public.review (id, member_id, product_id, rating, review_text, review_datetime) VALUES
+(1, 1, 1, 4, 'buzz', '2004-10-19 10:23:54');
